@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arsal Fahrulloh — Backend & AI Systems Engineer</title>
+<meta name="description" content="Portofolio Arsal Fahrulloh — Fullstack Engineer dari Indonesia yang berfokus pada backend engineering dan AI Systems Engineering: Laravel, Flutter, RAG, tool calling, dan semantic search.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===================== TOKENS ===================== */
+:root{
+  --navy-deep:#070a1e;
+  --navy:#0c1230;
+  --navy-mid:#131c4a;
+  --navy-soft:#1b2657;
+  --blue:#2f6fed;
+  --blue-light:#5b9dff;
+  --indigo:#7b5cfa;
+  --teal:#5bd6c4;
+  --ink:#11142b;
+  --slate:#5b6178;
+  --slate-soft:#8a90a8;
+  --paper:#f6f7fb;
+  --paper-deep:#eef0f8;
+  --white:#ffffff;
+  --line:#e6e8f2;
+  --grad-brand: linear-gradient(135deg, var(--blue) 0%, var(--indigo) 100%);
+  --grad-hero-bg: radial-gradient(ellipse 80% 60% at 70% 0%, #18215a 0%, transparent 60%), linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-mid) 100%);
+  --shadow-card: 0 1px 2px rgba(17,20,43,.04), 0 12px 28px -8px rgba(17,20,43,.10);
+  --shadow-card-hover: 0 1px 2px rgba(17,20,43,.06), 0 22px 40px -10px rgba(47,111,237,.22);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{margin:0;padding:0;list-style:none;}
+h1,h2,h3,h4{margin:0;font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;}
+p{margin:0;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+:focus-visible{outline:2px solid var(--blue-light);outline-offset:3px;}
+.container{
+  width:100%;
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 24px;
+}
+.mono{font-family:'JetBrains Mono',monospace;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;scroll-behavior:auto !important;}
+}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+
+/* ===================== BUTTONS ===================== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:15px;
+  white-space:nowrap;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+}
+.btn-primary{
+  background:var(--grad-brand);
+  color:#fff;
+  box-shadow:0 10px 24px -6px rgba(47,111,237,.55);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -6px rgba(47,111,237,.6);}
+.btn-ghost-dark{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+}
+.btn-ghost-dark:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);transform:translateY(-2px);}
+.btn-ghost-light{
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--ink);
+}
+.btn-ghost-light:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px);}
+.btn-block{width:100%;}
+.btn-sm{padding:10px 18px;font-size:13.5px;}
+
+/* ===================== HEADER ===================== */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 0;
+  transition:background .3s ease, padding .3s ease, border-color .3s ease;
+  border-bottom:1px solid transparent;
+}
+.site-header.scrolled{
+  background:rgba(7,10,30,.86);
+  backdrop-filter:blur(14px);
+  padding:13px 0;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.brand{display:flex;align-items:center;gap:11px;}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:var(--grad-brand);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff;
+  flex:none;
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.05;}
+.brand-text .name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#fff;letter-spacing:0.01em;}
+.brand-text .sub{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:8.5px;letter-spacing:0.14em;color:var(--blue-light);}
+.nav-links{display:flex;align-items:center;gap:30px;}
+.nav-links a{
+  font-size:14.5px;font-weight:500;color:rgba(255,255,255,.75);
+  position:relative;padding:4px 0;transition:color .2s ease;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;
+  background:var(--grad-brand);transition:width .25s ease;border-radius:2px;
+}
+.nav-links a:hover{color:#fff;}
+.nav-links a:hover::after{width:100%;}
+.header-actions{display:flex;align-items:center;gap:14px;}
+.nav-toggle{display:none;width:38px;height:38px;border-radius:9px;background:rgba(255,255,255,.08);align-items:center;justify-content:center;}
+.burger{position:relative;width:18px;height:12px;}
+.burger span{position:absolute;left:0;right:0;height:2px;background:#fff;border-radius:2px;transition:transform .25s ease, opacity .25s ease;}
+.burger span:nth-child(1){top:0;}
+.burger span:nth-child(2){top:5px;}
+.burger span:nth-child(3){top:10px;}
+.nav-toggle.open .burger span:nth-child(1){transform:translateY(5px) rotate(45deg);}
+.nav-toggle.open .burger span:nth-child(2){opacity:0;}
+.nav-toggle.open .burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg);}
+
+/* ===================== HERO ===================== */
+.hero{
+  position:relative;
+  background:var(--grad-hero-bg);
+  padding:158px 0 110px;
+  overflow:hidden;
+}
+.hero::before{
+  content:'</>';
+  position:absolute;
+  font-family:'JetBrains Mono',monospace;
+  font-weight:600;
+  font-size:380px;
+  line-height:1;
+  color:rgba(255,255,255,.025);
+  right:-60px;top:-40px;
+  transform:rotate(-8deg);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:50px;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px 8px 12px;
+  border-radius:999px;
+  font-size:13px;font-weight:500;
+  margin-bottom:26px;
+}
+.eyebrow-dark{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.85);}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--blue-light);box-shadow:0 0 0 4px rgba(91,157,255,.18);}
+.eyebrow-light{background:#eaf0ff;color:var(--blue);font-family:'JetBrains Mono',monospace;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;}
+
+.hero h1{
+  font-size:52px;
+  font-weight:700;
+  color:#fff;
+  line-height:1.1;
+  margin-bottom:22px;
+}
+.hero h1 .grad{
+  background:linear-gradient(100deg,#5b9dff, #a78bfa 60%, #7b5cfa);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{
+  font-size:17px;
+  color:rgba(255,255,255,.66);
+  line-height:1.75;
+  max-width:540px;
+  margin-bottom:36px;
+}
+.hero-ctas{display:flex;gap:14px;margin-bottom:42px;flex-wrap:wrap;}
+.tech-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.tech-pill{
+  display:flex;align-items:center;gap:7px;
+  padding:9px 14px;
+  border-radius:11px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;font-weight:500;
+  color:rgba(255,255,255,.8);
+}
+.tech-pill .dot{width:7px;height:7px;border-radius:50%;}
+
+/* hero visual : code window + profile card */
+.hero-visual{position:relative;height:440px;}
+.code-window{
+  position:absolute;
+  top:0;left:0;
+  width:86%;
+  border-radius:16px;
+  background:#0e1430;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 30px 60px -15px rgba(0,0,0,.55);
+  overflow:hidden;
+  animation:floatY 7s ease-in-out infinite;
+}
+.code-titlebar{
+  display:flex;align-items:center;gap:7px;
+  padding:11px 14px;
+  background:rgba(255,255,255,.03);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.code-titlebar .dot{width:10px;height:10px;border-radius:50%;}
+.code-titlebar .fname{margin-left:8px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:rgba(255,255,255,.4);}
+.code-body{padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.85;min-height:210px;}
+.code-line{white-space:pre;}
+.c-key{color:#7aa2ff;}
+.c-fn{color:#5bd6c4;}
+.c-str{color:#f3b94f;}
+.c-com{color:#5b6178;}
+.c-plain{color:#cfd3ea;}
+.cursor-blink{display:inline-block;width:7px;height:15px;background:#5b9dff;vertical-align:middle;margin-left:2px;animation:blink 1s step-end infinite;}
+
+/* Profile card (photo) replaces the phone mock */
+.profile-card{
+  position:absolute;
+  right:0;bottom:0;
+  width:230px;
+  border-radius:22px;
+  background:#0e1430;
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 30px 60px -10px rgba(0,0,0,.6);
+  padding:16px;
+  animation:floatY 7s ease-in-out infinite;
+  animation-delay:.4s;
+  text-align:center;
+}
+.avatar-frame{
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:16px;
+  overflow:hidden;
+  background:linear-gradient(160deg,#2f6fed,#7b5cfa);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:14px;
+  position:relative;
+  border:1px solid rgba(255,255,255,.14);
+}
+.avatar-frame img{width:100%;height:100%;object-fit:cover;}
+.avatar-initials{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:52px;color:#fff;
+  opacity:.92;
+}
+.profile-card .p-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff;margin-bottom:3px;}
+.profile-card .p-role{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--blue-light);letter-spacing:.03em;margin-bottom:12px;}
+.profile-badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
+.profile-badges span{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:500;color:rgba(255,255,255,.75);
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  padding:4px 8px;border-radius:7px;
+}
+
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+@keyframes blink{50%{opacity:0;}}
+
+/* ===================== SECTION HEADERS ===================== */
+.section{padding:96px 0;}
+.section-tight{padding:80px 0;}
+.section-head{max-width:640px;margin:0 auto 56px;text-align:center;}
+.section-head h2{font-size:34px;font-weight:700;color:var(--ink);margin:14px 0 14px;}
+.section-head p{font-size:15.5px;color:var(--slate);line-height:1.7;}
+.section-head.left{margin:0 0 50px;text-align:left;}
+.bg-paper{background:var(--paper);}
+
+/* ===================== SERVICES / WHAT I DO ===================== */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.service-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:30px 26px;
+  box-shadow:var(--shadow-card);
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-card-hover);border-color:#dbe6ff;}
+.icon-box{
+  width:50px;height:50px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+  background:linear-gradient(135deg,#eaf1ff,#f1ecff);
+  color:var(--blue);
+}
+.icon-box svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.service-card h3{font-size:17.5px;font-weight:600;color:var(--ink);margin-bottom:9px;}
+.service-card p{font-size:14px;color:var(--slate);line-height:1.65;}
+
+/* ===================== STATS ===================== */
+.stats-banner{
+  background:var(--grad-brand);
+  border-radius:28px;
+  padding:46px 40px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+  margin:0 auto;
+  max-width:1180px;
+  position:relative;
+}
+.stat-item{display:flex;gap:14px;align-items:flex-start;}
+.stat-item .icon-box{
+  background:rgba(255,255,255,.16);color:#fff;flex:none;
+}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:#fff;line-height:1;}
+.stat-label{font-size:13.5px;font-weight:600;color:#fff;margin:4px 0 4px;}
+.stat-desc{font-size:12.5px;color:rgba(255,255,255,.78);line-height:1.5;}
+
+/* ===================== SKILLS ===================== */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.skill-card{
+  padding:26px 24px;border-radius:var(--radius-md);
+  border:1px solid var(--line);
+  transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+  background:#fff;
+}
+.skill-card:hover{border-color:#dbe6ff;transform:translateY(-4px);box-shadow:var(--shadow-card-hover);}
+.skill-card h3{font-size:15.5px;font-weight:600;margin:0 0 14px;color:var(--ink);display:flex;align-items:center;gap:9px;}
+.skill-card h3 .dot{width:8px;height:8px;border-radius:50%;flex:none;}
+.tag-row{display:flex;flex-wrap:wrap;gap:7px;}
+.tag{
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500;
+  color:var(--slate);background:var(--paper);border:1px solid var(--line);
+  padding:5px 10px;border-radius:7px;
+}
+.skill-card.focus{background:linear-gradient(165deg,var(--navy-mid),var(--navy));border-color:transparent;}
+.skill-card.focus h3{color:#fff;}
+.skill-card.focus .tag{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.85);}
+
+/* ===================== ABOUT ===================== */
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center;}
+.about-visual{position:relative;}
+.about-card{
+  background:linear-gradient(160deg,var(--navy-mid),var(--navy));
+  border-radius:24px;
+  padding:34px;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.about-card::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 0%, rgba(123,92,250,.35), transparent 60%);
+}
+.about-stat-row{display:flex;justify-content:space-between;gap:14px;position:relative;z-index:1;}
+.about-stat-row .as{text-align:center;flex:1;padding:18px 6px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);}
+.about-stat-row .as b{display:block;font-family:'Space Grotesk',sans-serif;font-size:24px;color:#fff;}
+.about-stat-row .as span{font-size:11px;color:rgba(255,255,255,.6);}
+.about-mini-code{margin-top:18px;background:rgba(0,0,0,.25);border-radius:12px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.8;position:relative;z-index:1;}
+.about-body .eyebrow-light{margin-bottom:14px;}
+.about-body h2{font-size:32px;font-weight:700;margin-bottom:16px;color:var(--ink);}
+.about-body > p{font-size:15.5px;color:var(--slate);line-height:1.75;margin-bottom:20px;}
+.pillars{display:flex;flex-direction:column;gap:18px;margin-top:8px;}
+.pillar{display:flex;gap:16px;align-items:flex-start;}
+.pillar .icon-box{flex:none;width:42px;height:42px;border-radius:11px;}
+.pillar h4{font-size:15.5px;font-weight:600;margin-bottom:4px;color:var(--ink);}
+.pillar p{font-size:13.5px;color:var(--slate);line-height:1.6;}
+
+/* ===================== APPROACH (mindset steps) ===================== */
+.approach-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;}
+.approach-step{position:relative;padding:0 16px;text-align:left;}
+.approach-step .step-num{
+  font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;
+  color:transparent;-webkit-text-stroke:1.5px #d6deff;
+  margin-bottom:16px;display:block;
+}
+.approach-step h3{font-size:15px;font-weight:600;margin-bottom:8px;color:var(--ink);}
+.approach-step p{font-size:12.5px;color:var(--slate);line-height:1.6;}
+.approach-line{
+  position:absolute;top:17px;left:0;right:0;height:1px;background:var(--line);z-index:0;
+}
+
+/* ===================== PORTFOLIO ===================== */
+.portfolio-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;gap:20px;flex-wrap:wrap;}
+.portfolio-head .section-head{margin:0;text-align:left;}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.proj-card{
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:#fff;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.proj-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-card-hover);}
+.proj-thumb{
+  height:132px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.proj-thumb svg{width:38px;height:38px;stroke:#fff;fill:none;stroke-width:1.6;position:relative;z-index:1;}
+.proj-thumb::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.18) 1px, transparent 0);
+  background-size:16px 16px;
+}
+.proj-body{padding:18px 20px 22px;}
+.proj-cat{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--blue);letter-spacing:.05em;text-transform:uppercase;}
+.proj-body h3{font-size:15.5px;font-weight:600;margin:8px 0 6px;color:var(--ink);}
+.proj-body p{font-size:13px;color:var(--slate);line-height:1.55;}
+.proj-stack{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.proj-stack span{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--slate-soft);background:var(--paper);border:1px solid var(--line);padding:3px 7px;border-radius:6px;}
+
+/* ===================== EXPERIENCE / EDUCATION ===================== */
+.exp-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start;}
+.exp-card{
+  border-radius:var(--radius-lg);
+  border:1px solid var(--line);
+  padding:32px 30px;
+  background:#fff;
+  box-shadow:var(--shadow-card);
+}
+.exp-card h3{font-size:19px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.exp-card .exp-org{font-size:14px;color:var(--blue);font-weight:600;margin-bottom:2px;}
+.exp-card .exp-period{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--slate-soft);margin-bottom:18px;}
+.exp-list{display:flex;flex-direction:column;gap:11px;}
+.exp-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--slate);line-height:1.55;}
+.exp-list svg{width:16px;height:16px;flex:none;margin-top:3px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.edu-card{margin-top:22px;}
+.edu-card h4{font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:2px;}
+.edu-card .edu-period{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--slate-soft);}
+.edu-item{padding:16px 0;border-top:1px solid var(--line);}
+.edu-item:first-child{border-top:none;padding-top:0;}
+
+/* ===================== CTA ===================== */
+.cta-banner{
+  background:var(--grad-brand);
+  border-radius:28px;
+  padding:54px 50px;
+  display:flex;align-items:center;justify-content:space-between;gap:30px;
+  flex-wrap:wrap;
+  position:relative;
+  overflow:hidden;
+}
+.cta-banner::before{
+  content:'</>';
+  position:absolute;font-family:'JetBrains Mono',monospace;font-weight:700;
+  font-size:200px;color:rgba(255,255,255,.08);right:-20px;bottom:-50px;line-height:1;
+}
+.cta-left{display:flex;gap:20px;align-items:center;position:relative;z-index:1;}
+.cta-icon{
+  width:54px;height:54px;border-radius:15px;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.cta-icon svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;}
+.cta-left h2{font-size:24px;font-weight:700;color:#fff;margin-bottom:6px;}
+.cta-left p{font-size:14.5px;color:rgba(255,255,255,.82);}
+.cta-banner .btn-primary{background:#fff;color:var(--blue);box-shadow:0 14px 28px -8px rgba(0,0,0,.25);position:relative;z-index:1;}
+.cta-banner .btn-primary:hover{background:#f3f6ff;}
+
+/* ===================== CONTACT ===================== */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.contact-card{
+  border-radius:var(--radius-md);border:1px solid var(--line);padding:24px 22px;
+  display:flex;gap:14px;align-items:flex-start;transition:border-color .25s ease, transform .25s ease;
+  background:#fff;
+}
+.contact-card:hover{border-color:#dbe6ff;transform:translateY(-3px);}
+.contact-card .icon-box{flex:none;}
+.contact-card h4{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.contact-card p, .contact-card a{font-size:13.5px;color:var(--slate);word-break:break-word;}
+.contact-card a:hover{color:var(--blue);}
+
+/* ===================== FOOTER ===================== */
+.site-footer{background:var(--navy-deep);color:rgba(255,255,255,.62);padding:64px 0 0;}
+.footer-grid{display:grid;grid-template-columns:1.4fr .9fr 1fr;gap:36px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.08);}
+.footer-brand .brand{margin-bottom:16px;}
+.footer-brand .brand-text .name{font-size:18px;}
+.footer-brand p{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.5);max-width:300px;margin-bottom:20px;}
+.social-row{display:flex;gap:10px;}
+.social-row a{
+  width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.1);
+  transition:background .2s ease, transform .2s ease;
+}
+.social-row a:hover{background:var(--blue);transform:translateY(-3px);}
+.social-row svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.8;}
+.footer-col h4{font-family:'Space Grotesk',sans-serif;font-size:14.5px;font-weight:600;color:#fff;margin-bottom:18px;}
+.footer-col ul{display:flex;flex-direction:column;gap:11px;}
+.footer-col a, .footer-col li{font-size:13.5px;color:rgba(255,255,255,.55);}
+.footer-col a:hover{color:#fff;}
+.footer-contact li{display:flex;gap:10px;align-items:flex-start;margin-bottom:0;}
+.footer-contact svg{width:15px;height:15px;flex:none;margin-top:2px;stroke:var(--blue-light);fill:none;stroke-width:1.8;}
+.footer-bottom{padding:22px 0 28px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:rgba(255,255,255,.4);flex-wrap:wrap;gap:10px;}
+.back-to-top{
+  width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.1);
+  transition:background .2s ease, transform .2s ease;
+}
+.back-to-top:hover{background:var(--blue);transform:translateY(-3px);}
+.back-to-top svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width:1024px){
+  .hero h1{font-size:40px;}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .skills-grid{grid-template-columns:repeat(2,1fr);}
+  .about-grid{grid-template-columns:1fr;}
+  .about-visual{max-width:440px;margin:0 auto;}
+  .approach-grid{grid-template-columns:repeat(2,1fr);row-gap:36px;}
+  .approach-line{display:none;}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr);}
+  .exp-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:860px){
+  .nav-links{
+    position:fixed;top:0;right:0;height:100vh;width:78%;max-width:320px;
+    background:rgba(7,10,30,.97);backdrop-filter:blur(16px);
+    flex-direction:column;align-items:flex-start;justify-content:flex-start;
+    padding:100px 30px 30px;gap:22px;
+    transform:translateX(100%);transition:transform .35s ease;
+    border-left:1px solid rgba(255,255,255,.08);
+  }
+  .nav-links.open{transform:translateX(0);}
+  .nav-links a{font-size:16px;}
+  .nav-toggle{display:flex;}
+  .header-actions .btn-primary.desktop-only{display:none;}
+  .hero{padding:130px 0 70px;}
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-visual{height:380px;margin-top:30px;}
+  .hero h1{font-size:32px;}
+  .hero p.lead{font-size:15.5px;}
+  .section{padding:70px 0;}
+  .section-head h2{font-size:26px;}
+  .stats-banner{grid-template-columns:repeat(2,1fr);padding:32px 22px;border-radius:20px;}
+  .skills-grid{grid-template-columns:1fr;}
+  .approach-grid{grid-template-columns:1fr;}
+  .portfolio-head{flex-direction:column;align-items:flex-start;}
+  .portfolio-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .cta-banner{flex-direction:column;text-align:center;padding:40px 28px;}
+  .cta-left{flex-direction:column;text-align:center;}
+  .footer-grid{grid-template-columns:1fr;gap:34px;}
+}
+@media (max-width:480px){
+  .hero::before{display:none;}
+  .hero-visual{height:auto;display:flex;flex-direction:column;gap:20px;}
+  .code-window{width:100%;position:relative;}
+  .profile-card{
+    position:static;
+    width:100%;
+    margin:0 auto;
+    animation:none;
+  }
+  .stats-banner{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="#beranda" class="brand">
+      <span class="brand-mark">AF</span>
+      <span class="brand-text">
+        <span class="name">ARSAL FAHRULLOH</span>
+        <span class="sub">FULLSTACK SOFTWARE ENGINEER</span>
+      </span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#beranda">Home</a>
+      <a href="#tentang">About</a>
+      <a href="#keahlian">Skills</a>
+      <a href="#proyek">Projects</a>
+      <a href="#pengalaman">Experience</a>
+      <a href="#kontak">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#kontak" class="btn btn-primary btn-sm desktop-only">Contact Me</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span class="burger"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="beranda">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow eyebrow-dark"><span class="eyebrow-dot"></span> Fullstack Software Engineer · Web, Mobile & AI Systems</span>
+        <h1>Hello, I'm Arsal —<br>building scalable <span class="grad">software systems</span> for modern applications</h1>
+        <p class="lead">I am a Fullstack Software Engineer from Indonesia with strong expertise in backend development using Laravel and mobile development with Flutter. I build scalable web, mobile, and backend systems, with growing specialization in AI engineering including RAG, tool calling, semantic search, and local LLM integration. I enjoy solving complex technical challenges in architecture, scalability, and real-time systems.</p>
+        <div class="hero-ctas">
+          <a href="#proyek" class="btn btn-primary">View Projects →</a>
+          <a href="#kontak" class="btn btn-ghost-dark">Contact Me</a>
+        </div>
+        <div class="tech-row">
+          <span class="tech-pill"><span class="dot" style="background:#ff5252"></span>Laravel</span>
+          <span class="tech-pill"><span class="dot" style="background:#5bd6c4"></span>Flutter</span>
+          <span class="tech-pill"><span class="dot" style="background:#5b9dff"></span>PostgreSQL</span>
+          <span class="tech-pill"><span class="dot" style="background:#a78bfa"></span>AI Engineering</span>
+          <span class="tech-pill"><span class="dot" style="background:#f5a623"></span>AWS · Docker</span>
+          <span class="tech-pill"><span class="dot" style="background:#ffca28"></span>Qdrant · Vector DB</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="code-window">
+          <div class="code-titlebar">
+            <span class="dot" style="background:#ff5f56"></span>
+            <span class="dot" style="background:#ffbd2e"></span>
+            <span class="dot" style="background:#27c93f"></span>
+            <span class="fname">arsal_engineer.php</span>
+          </div>
+          <div class="code-body" id="codeBody"></div>
+        </div>
+
+        <div class="profile-card">
+          <div class="avatar-frame">
+            <img src="https://dummyimage.com/300x300/1f2937/ffffff&text=Profile" alt="Arsal Fahrulloh">
+          </div>
+          <div class="p-name">Arsal Fahrulloh</div>
+          <div class="p-role">FULLSTACK SOFTWARE ENGINEER</div>
+          <div class="profile-badges">
+            <span>Laravel</span><span>Flutter</span><span>AI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHAT I DO ===================== -->
+<section class="section" id="keahlian-ringkas">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow-light">WHAT I DO</span>
+      <h2>Engineering Scalable Software Systems</h2>
+      <p>I work as a Fullstack Software Engineer with strong expertise in backend engineering, mobile development, system architecture, and modern AI integration. I focus on building scalable, reliable, and production-ready systems.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="5.4" rx="1.6"/><rect x="3.5" y="10.8" width="17" height="5.4" rx="1.6"/><rect x="3.5" y="18.1" width="17" height="2.6" rx="1.3"/><circle cx="6.6" cy="6.2" r=".4" fill="currentColor" stroke="none"/><circle cx="6.6" cy="13.5" r=".4" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>Backend Engineering</h3>
+        <p>Building scalable REST APIs, authentication systems, OAuth integrations, job queues, event-driven architectures, and real-time communication using Laravel.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><line x1="9.5" y1="19" x2="14.5" y2="19"/></svg>
+        </div>
+        <h3>Mobile Development</h3>
+        <p>Developing Flutter applications with strong focus on API integration, authentication flows, business logic implementation, and scalable mobile architecture.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 13.6a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56v.18a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03h-.18a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06A2 2 0 1 1 6.91 3.5l.06.06a1.7 1.7 0 0 0 1.87.34h.07a1.7 1.7 0 0 0 1-1.55v-.18a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1.03 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.07a1.7 1.7 0 0 0 1.55 1h.18a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.55 1.03z"/></svg>
+        </div>
+        <h3>AI Engineering</h3>
+        <p>Building AI-powered systems with RAG pipelines, tool calling, semantic search, local LLM deployment, and vector database integration.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+        </div>
+        <h3>Database & Architecture</h3>
+        <p>Designing efficient database schemas, optimizing queries, implementing vector search, and choosing the right architecture for scalable systems.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>DevOps & Infrastructure</h3>
+        <p>Working with Docker, containerized environments, and AWS cloud services to build reliable, scalable, and production-ready infrastructure.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><path d="M9.5 7 5.5 12l4 5"/><path d="M14.5 7l4 5-4 5"/></svg>
+        </div>
+        <h3>Third-Party Integration</h3>
+        <p>Integrating payment gateways, OAuth authentication, travel APIs, maps, and other external services to deliver complete software solutions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section class="section-tight">
+  <div class="container">
+    <div class="stats-banner reveal">
+      <div class="stat-item">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <div>
+          <div class="stat-num" data-count="15">0+</div>
+          <div class="stat-label">Projects Built</div>
+          <div class="stat-desc">From enterprise systems to AI-powered applications.</div>
+        </div>
+      </div>
+
+      <div class="stat-item">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <div>
+          <div class="stat-num" data-count="4">0</div>
+          <div class="stat-label">Laravel Versions</div>
+          <div class="stat-desc">Hands-on experience from Laravel 9 to Laravel 12.</div>
+        </div>
+      </div>
+
+      <div class="stat-item">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg></div>
+        <div>
+          <div class="stat-num" data-count="2">0+</div>
+          <div class="stat-label">Years of Experience</div>
+          <div class="stat-desc">Building web, mobile, and backend software systems.</div>
+        </div>
+      </div>
+
+      <div class="stat-item">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <div>
+          <div class="stat-num" data-count="20">0+</div>
+          <div class="stat-label">Technologies Mastered</div>
+          <div class="stat-desc">Across backend, mobile, cloud, DevOps, and AI engineering.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section class="section bg-paper" id="keahlian">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow-light">TECH STACK</span>
+      <h2>Technical Expertise</h2>
+      <p>The technologies and tools I work with across backend, mobile, databases, cloud infrastructure, and AI engineering.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3><span class="dot" style="background:#ff5252;width:8px;height:8px;border-radius:50%;display:inline-block;"></span>Backend Engineering</h3>
+        <div class="tag-row">
+          <span class="tag">PHP</span><span class="tag">Laravel 9–12</span><span class="tag">REST API</span>
+          <span class="tag">OAuth</span><span class="tag">WebSocket</span><span class="tag">Job Queue</span>
+          <span class="tag">Event-Driven</span><span class="tag">Microservices</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3><span class="dot" style="background:#5bd6c4;width:8px;height:8px;border-radius:50%;display:inline-block;"></span>Mobile Development</h3>
+        <div class="tag-row">
+          <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">API Integration</span>
+          <span class="tag">Authentication</span><span class="tag">Multipart Upload</span><span class="tag">SQLite</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3><span class="dot" style="background:#5b9dff;width:8px;height:8px;border-radius:50%;display:inline-block;"></span>Database</h3>
+        <div class="tag-row">
+          <span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span>
+          <span class="tag">SQLite</span><span class="tag">Qdrant</span><span class="tag">pgvector</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3><span class="dot" style="background:#f5a623;width:8px;height:8px;border-radius:50%;display:inline-block;"></span>DevOps & Cloud</h3>
+        <div class="tag-row">
+          <span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">AWS EC2</span>
+          <span class="tag">AWS S3</span><span class="tag">CDN</span><span class="tag">IAM</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3><span class="dot" style="background:#a78bfa;width:8px;height:8px;border-radius:50%;display:inline-block;"></span>Third-Party Integration</h3>
+        <div class="tag-row">
+          <span class="tag">Midtrans</span><span class="tag">Xendit</span><span class="tag">iPaymu</span>
+          <span class="tag">Amadeus API</span><span class="tag">Google Maps</span><span class="tag">Meta Ads</span>
+        </div>
+      </div>
+
+      <div class="skill-card focus reveal">
+        <h3><span class="dot" style="background:#5bd6c4;width:8px;height:8px;border-radius:50%;display:inline-block;"></span>AI Engineering</h3>
+        <div class="tag-row">
+          <span class="tag">Ollama</span><span class="tag">Qwen</span><span class="tag">RAG Pipeline</span>
+          <span class="tag">Tool Calling</span><span class="tag">Embeddings</span><span class="tag">Semantic Search</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section" id="tentang">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-card">
+          <div class="about-stat-row">
+            <div class="as"><b>15+</b><span>Projects</span></div>
+            <div class="as"><b>2+</b><span>Years</span></div>
+            <div class="as"><b>AI</b><span>Specialization</span></div>
+          </div>
+          <div class="about-mini-code">
+<span class="c-key">class</span> <span class="c-fn">ArsalFahrulloh</span> {<br>
+&nbsp;&nbsp;<span class="c-key">function</span> <span class="c-fn">mindset</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-key">return</span> <span class="c-str">"learn_deeply_then_build"</span>;<br>
+&nbsp;&nbsp;}<br>
+}
+          </div>
+        </div>
+      </div>
+
+      <div class="about-body reveal">
+        <span class="eyebrow eyebrow-light">ABOUT ME</span>
+        <h2>Building Systems with Discipline, Curiosity, and Purpose</h2>
+        <p>I am a Fullstack Software Engineer with strong expertise in backend development, mobile engineering, and scalable system architecture. My core stack revolves around Laravel and Flutter, where I build production-ready systems across web, mobile, and backend environments.</p>
+
+        <p>My journey was built through self-learning, discipline, and consistent growth. Over the years, I have developed complex systems including real-time applications, cloud-based infrastructure, payment integrations, and AI-powered platforms. I enjoy solving challenging technical problems and turning complex ideas into reliable software systems.</p>
+
+        <div class="pillars">
+          <div class="pillar">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L12 16l-5.6 3.1 1.4-6.3-4.8-4.3 6.4-.6z"/></svg></div>
+            <div>
+              <h4>System Thinking</h4>
+              <p>Breaking complex problems into scalable architecture and reliable engineering solutions.</p>
+            </div>
+          </div>
+
+          <div class="pillar">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6.4 7-6.4s7 2.8 7 6.4"/></svg></div>
+            <div>
+              <h4>Persistence</h4>
+              <p>Built through discipline, consistency, and the ability to overcome challenging technical problems.</p>
+            </div>
+          </div>
+
+          <div class="pillar">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-7.5-11A4.5 4.5 0 0 1 12 7.3 4.5 4.5 0 0 1 19.5 10c0 6.4-7.5 11-7.5 11z"/></svg></div>
+            <div>
+              <h4>Continuous Learning</h4>
+              <p>Committed to continuous growth by learning deeply and adapting to modern technologies.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APPROACH ===================== -->
+<section class="section bg-paper">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow-light">HOW I WORK</span>
+      <h2>My Engineering Approach</h2>
+      <p>The mindset and process I follow when solving technical challenges, from learning new concepts to building scalable systems.</p>
+    </div>
+    <div class="approach-grid">
+      <div class="approach-line"></div>
+
+      <div class="approach-step reveal">
+        <span class="step-num">01</span>
+        <h3>Understand Deeply</h3>
+        <p>Learn and understand the core concepts thoroughly before writing code.</p>
+      </div>
+
+      <div class="approach-step reveal">
+        <span class="step-num">02</span>
+        <h3>Build Practically</h3>
+        <p>Turn ideas into real implementations through hands-on development and experimentation.</p>
+      </div>
+
+      <div class="approach-step reveal">
+        <span class="step-num">03</span>
+        <h3>Think Architecturally</h3>
+        <p>Understand how each component connects within the bigger system architecture.</p>
+      </div>
+
+      <div class="approach-step reveal">
+        <span class="step-num">04</span>
+        <h3>Evaluate Scalability</h3>
+        <p>Ensure systems are designed to handle growth, complexity, and increasing workloads.</p>
+      </div>
+
+      <div class="approach-step reveal">
+        <span class="step-num">05</span>
+        <h3>Optimize Continuously</h3>
+        <p>Continuously improve performance, maintainability, and overall system quality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PORTFOLIO ===================== -->
+<section class="section" id="proyek">
+  <div class="container">
+    <div class="portfolio-head">
+      <div class="section-head reveal">
+        <span class="eyebrow eyebrow-light">PROJECTS</span>
+        <h2>Selected Projects I've Built</h2>
+        <p>A selection of projects that showcase my expertise in fullstack engineering, scalable systems, and AI integration.</p>
+      </div>
+      <a href="#kontak" class="btn btn-ghost-light btn-sm">Let's Build Together</a>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="proj-card reveal">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#11142b,#7b5cfa)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 13.6a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56v.18a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03h-.18a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06A2 2 0 1 1 6.91 3.5l.06.06a1.7 1.7 0 0 0 1.87.34h.07a1.7 1.7 0 0 0 1-1.55v-.18a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1.03 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.07a1.7 1.7 0 0 0 1.55 1h.18a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.55 1.03z"/></svg>
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat">AI Platform</span>
+          <h3>AI Agent Platform with RAG & Tool Calling</h3>
+          <p>Built an AI-powered platform with local LLM deployment, RAG pipelines, semantic search, vector retrieval, and intelligent tool calling for document and web search.</p>
+          <div class="proj-stack"><span>Laravel</span><span>Python</span><span>Qdrant</span><span>PostgreSQL</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#11142b,#2f6fed)">
+          <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.6-6 5.5-6s5.5 2.4 5.5 6"/><path d="M10.5 20c0-3.6 2.6-6 5.5-6s5.5 2.4 5.5 6"/></svg>
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat">Social Media Platform</span>
+          <h3>Real-Time Social Media Platform</h3>
+          <p>Built a scalable social media platform featuring feeds, short videos, likes, comments, follows, and real-time interactions with distributed architecture.</p>
+          <div class="proj-stack"><span>Laravel</span><span>Flutter</span><span>Reverb</span><span>MinIO</span><span>HLS</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#11142b,#5bd6c4)">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5c0 4.7-4 8.5-9 8.5a9.4 9.4 0 0 1-3.9-.8L3 20l1-4.2A8.4 8.4 0 0 1 3 11.5C3 6.8 7 3 12 3s9 3.8 9 8.5z"/></svg>
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat">Real-Time Communication</span>
+          <h3>Real-Time Chat Application</h3>
+          <p>Developed a real-time messaging platform with WebSocket communication, event broadcasting, JWT authentication, and push notifications.</p>
+          <div class="proj-stack"><span>Laravel</span><span>Flutter</span><span>Reverb</span><span>Redis</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#11142b,#f5a623)">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat">Music Streaming</span>
+          <h3>Music Streaming Platform</h3>
+          <p>Built a music streaming platform with HLS media pipeline, premium subscriptions, scheduled ads, and recommendation systems.</p>
+          <div class="proj-stack"><span>Laravel</span><span>Flutter</span><span>HLS</span><span>MinIO</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#11142b,#ff5252)">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 4h2.6l2 11.4a1.8 1.8 0 0 0 1.78 1.5h8.34a1.8 1.8 0 0 0 1.77-1.45L20.8 8H6.1"/></svg>
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat">E-Commerce</span>
+          <h3>E-Commerce Platform</h3>
+          <p>Developed a complete e-commerce system with product management, shopping cart, order processing, and payment gateway integration.</p>
+          <div class="proj-stack"><span>Laravel</span><span>Flutter</span><span>Midtrans</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#11142b,#a78bfa)">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat">E-Learning</span>
+          <h3>Multi-Role Learning Platform</h3>
+          <p>Built an online learning platform with role-based access for admins, instructors, and students with integrated payment systems.</p>
+          <div class="proj-stack"><span>Laravel</span><span>Flutter</span><span>Midtrans</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE & EDUCATION ===================== -->
+<section class="section bg-paper" id="pengalaman">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow-light">EXPERIENCE</span>
+      <h2>Experience & Education</h2>
+      <p>Professional and academic experiences that shaped my engineering mindset and technical expertise.</p>
+    </div>
+
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <h3>Fullstack Web & Mobile Developer</h3>
+        <div class="exp-org">PT Multipro Global Mandiri</div>
+        <div class="exp-period">2025 — Present</div>
+        <ul class="exp-list">
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Built scalable backend services and REST APIs using Laravel, Laravel Octane, and FrankenPHP for web and mobile applications.</li>
+
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Integrated third-party services including payment gateways (Midtrans, Xendit, iPaymu) and OAuth authentication providers.</li>
+
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Developed real-time systems using Laravel Reverb, WebSocket, Events, Redis, Job Queues, and push notifications.</li>
+
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Designed and optimized database architecture using MySQL and PostgreSQL, including background jobs and scheduling systems.</li>
+
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Deployed and managed cloud infrastructure on AWS including EC2, S3, CDN, and IAM for scalable production systems.</li>
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <div class="exp-card edu-card">
+          <h3 style="font-size:16px;margin-bottom:16px;">Education</h3>
+
+          <div class="edu-item">
+            <h4>Bachelor of Informatics Engineering</h4>
+            <div class="edu-period">Employee Class Program · 2025 — Present</div>
+          </div>
+
+          <div class="edu-item">
+            <h4>Software Engineering</h4>
+            <div class="edu-period">Vocational High School · 2021 — 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div class="cta-left">
+        <div class="cta-icon"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+        <div>
+          <h2>Building a scalable product, backend system, or AI-powered platform?</h2>
+          <p>Open to full-time opportunities, freelance projects, and technical collaborations in fullstack engineering, backend systems, and AI integration.</p>
+        </div>
+      </div>
+      <a href="#kontak" class="btn btn-primary">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section" id="kontak">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow-light">CONTACT</span>
+      <h2>Let’s Connect</h2>
+      <p>Feel free to reach out through any of the channels below for project discussions, collaboration, or career opportunities.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 5l9 7 9-7"/></svg></div>
+        <div>
+          <h4>Email</h4>
+          <a href="mailto:arsalfahrulloh6@gmail.com">arsalfahrulloh6@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.8 2.1z"/></svg></div>
+        <div>
+          <h4>Phone / WhatsApp</h4>
+          <a href="https://wa.me/6283153342584" target="_blank" rel="noopener">+62 831-5334-2584</a>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M20 10.5c0 6-8 11.5-8 11.5s-8-5.5-8-11.5a8 8 0 1 1 16 0z"/><circle cx="12" cy="10.5" r="2.7"/></svg></div>
+        <div>
+          <h4>Location</h4>
+          <p>West Bandung Regency, Indonesia</p>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="7.5" y1="10" x2="7.5" y2="17"/><circle cx="7.5" cy="7" r=".4" fill="#fff" stroke="none"/><path d="M11.5 17v-4.3a2.2 2.2 0 0 1 4.4 0V17"/><line x1="11.5" y1="10" x2="11.5" y2="17"/></svg></div>
+        <div>
+          <h4>LinkedIn</h4>
+          <a href="https://www.linkedin.com/in/arsal-fahrulloh-781097290" target="_blank" rel="noopener">arsal-fahrulloh</a>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.4 0C6.1 2.8 5 3.1 5 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 3.6 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></div>
+        <div>
+          <h4>GitHub</h4>
+          <a href="https://github.com/arsalfrlh" target="_blank" rel="noopener">github.com/arsalfrlh</a>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2.2"/><line x1="3" y1="8.3" x2="21" y2="8.3"/></svg></div>
+        <div>
+          <h4>Portfolio</h4>
+          <a href="https://arsalfrlh.github.io/Portofolio" target="_blank" rel="noopener">arsalfrlh.github.io/Portofolio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#beranda" class="brand">
+          <span class="brand-mark">AF</span>
+          <span class="brand-text">
+            <span class="name">ARSAL FAHRULLOH</span>
+            <span class="sub">FULLSTACK SOFTWARE ENGINEER</span>
+          </span>
+        </a>
+        <p>Fullstack Software Engineer specializing in scalable backend systems, real-time architecture, and AI-powered applications.</p>
+
+        <div class="social-row">
+          <a href="https://github.com/arsalfrlh" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.4 0C6.1 2.8 5 3.1 5 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 3.6 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+          <a href="https://www.linkedin.com/in/arsal-fahrulloh-781097290" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="7.5" y1="10" x2="7.5" y2="17"/><circle cx="7.5" cy="7" r=".4" fill="#fff" stroke="none"/><path d="M11.5 17v-4.3a2.2 2.2 0 0 1 4.4 0V17"/><line x1="11.5" y1="10" x2="11.5" y2="17"/></svg></a>
+          <a href="https://wa.me/6283153342584" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5c0 4.7-4 8.5-9 8.5a9.4 9.4 0 0 1-3.9-.8L3 20l1-4.2A8.4 8.4 0 0 1 3 11.5C3 6.8 7 3 12 3s9 3.8 9 8.5z"/></svg></a>
+          <a href="mailto:arsalfahrulloh6@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 5l9 7 9-7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#beranda">Home</a></li>
+          <li><a href="#tentang">About</a></li>
+          <li><a href="#keahlian">Skills</a></li>
+          <li><a href="#proyek">Projects</a></li>
+          <li><a href="#pengalaman">Experience</a></li>
+          <li><a href="#kontak">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z" opacity="0"/><path d="M3 5h18v14H3z"/><path d="M3 5l9 7 9-7"/></svg><span>arsalfahrulloh6@gmail.com</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.8 2.1z"/></svg><span>+62 831-5334-2584</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 10.5c0 6-8 11.5-8 11.5s-8-5.5-8-11.5a8 8 0 1 1 16 0z"/><circle cx="12" cy="10.5" r="2.7"/></svg><span>West Bandung Regency, Indonesia</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Arsal Fahrulloh. Designed & Built with Passion for Engineering.</span>
+      <a href="#beranda" class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ----- header scroll state -----
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// ----- mobile nav toggle -----
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navToggle.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navToggle.classList.remove('open');
+  navLinks.classList.remove('open');
+}));
+
+// ----- reveal on scroll -----
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+}, { threshold: 0.15 });
+revealEls.forEach(el => io.observe(el));
+
+// ----- count up stats -----
+const statEls = document.querySelectorAll('.stat-num');
+const countIO = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      const el = en.target;
+      const target = parseInt(el.getAttribute('data-count'), 10);
+      const suffix = el.textContent.replace(/[0-9]/g, '');
+      let cur = 0;
+      const step = Math.max(1, Math.round(target / 40));
+      const t = setInterval(() => {
+        cur += step;
+        if (cur >= target) { cur = target; clearInterval(t); }
+        el.textContent = cur + suffix;
+      }, 25);
+      countIO.unobserve(el);
+    }
+  });
+}, { threshold: 0.4 });
+statEls.forEach(el => countIO.observe(el));
+
+// ----- typing effect in hero code window -----
+const codeLines = [
+  [["c-key","class "],["c-fn","ArsalFahrulloh "],["c-plain","extends "],["c-fn","FullstackEngineer"],["c-plain"," {"]],
+
+  [["c-plain","  "],["c-key","protected "],["c-plain","$specialties = ["],
+    ["c-str","'Backend'"],["c-plain",", "],
+    ["c-str","'Mobile'"],["c-plain",", "],
+    ["c-str","'AI'"],["c-plain","];"]],
+
+  [["c-plain","  "],["c-key","protected "],["c-plain","$stack = ["],
+    ["c-str","'Laravel'"],["c-plain",", "],
+    ["c-str","'Flutter'"],["c-plain",", "],
+    ["c-str","'Python'"],["c-plain","];"]],
+
+  [["c-plain",""]],
+
+  [["c-com","// Scalable Systems • Real-Time Architecture • AI Integration"]],
+
+  [["c-plain","  "],["c-key","public "],["c-key","function "],["c-fn","buildSolution"],["c-plain","() {"]],
+
+  [["c-plain","    "],["c-key","return "],["c-str","'scalable_reliable_and_intelligent'"],["c-plain",";"]],
+
+  [["c-plain","  }"]],
+  [["c-plain","}"]]
+];
+const codeBody = document.getElementById('codeBody');
+let li = 0, ci = 0, curLineEl = null;
+
+function typeNext(){
+  if (li >= codeLines.length) {
+    const cur = document.querySelector('.cursor-blink');
+    if (cur) cur.remove();
+    li = 0; ci = 0; codeBody.innerHTML=''; curLineEl=null;
+    setTimeout(typeNext, 1400);
+    return;
+  }
+  const line = codeLines[li];
+  const flat = line.map(seg => ({cls: seg[0], text: seg[1]}));
+  const fullText = flat.map(s => s.text).join('');
+
+  if (ci === 0) {
+    curLineEl = document.createElement('div');
+    curLineEl.className = 'code-line';
+    codeBody.appendChild(curLineEl);
+  }
+  ci++;
+  let built = '', remaining = ci;
+  for (const seg of flat) {
+    if (remaining <= 0) break;
+    const take = Math.min(remaining, seg.text.length);
+    built += '<span class="'+seg.cls+'">'+seg.text.slice(0, take)+'</span>';
+    remaining -= take;
+  }
+  curLineEl.innerHTML = built + '<span class="cursor-blink"></span>';
+
+  if (ci >= fullText.length) {
+    li++; ci = 0;
+    setTimeout(typeNext, 220);
+  } else {
+    setTimeout(typeNext, 24);
+  }
+}
+typeNext();
+</script>
+</body>
+</html>
